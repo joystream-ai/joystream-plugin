@@ -2,13 +2,13 @@
   "name": "joystream",
   "displayName": "JoyStream",
   "description": "Build, ship and debug JoyStream agents through the JoyStream MCP server.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "JoyStream",
     "url": "https://joystream.ai"
   },
   "homepage": "https://joystream.ai",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://joystream.ai/privacy",
   "termsOfServiceUrl": "https://joystream.ai/terms",
   "supportUrl": "https://github.com/joystream-ai/joystream-plugin/issues",
