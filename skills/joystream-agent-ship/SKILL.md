@@ -29,8 +29,7 @@ a run you start is not finished for the user until they have its report.
 
 - The JoyStream MCP server must be connected (server name `joystream`). If its tools are
   missing, tell the user to authenticate: `/mcp` in Claude Code, or `codex mcp login joystream`
-  in Codex. If the server is not added at all, `jstm mcp client-config --client claude-code`
-  (or `--client codex`) prints the setup. Then stop.
+  in Codex. Then stop.
 - Read `joystream://docs/lifecycle` once. It defines build, Simulation and Run, versions,
   and what each step changes. Follow it over anything you assume.
 - Agents are addressed by id or name. If the user has more than one workspace and the agent
@@ -91,7 +90,7 @@ a run you start is not finished for the user until they have its report.
    report if there was one.
 
 Schedules, webhooks and chat triggers are not set up here: they are pinned to one version
-and have their own mode, and the user creates them in the app or with `jstm trigger`. A new
+and have their own mode, and the user creates them in the JoyStream app. A new
 build does not move an existing trigger to it; say so when you build an agent that has
 triggers.
 

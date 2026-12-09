@@ -23,8 +23,7 @@ To build an agent, try it in a Simulation and run it for real afterwards, use
 
 - The JoyStream MCP server must be connected (server name `joystream`). If its tools are
   missing, tell the user to authenticate: `/mcp` in Claude Code, or `codex mcp login joystream`
-  in Codex. If the server is not added at all, `jstm mcp client-config --client claude-code`
-  (or `--client codex`) prints the setup. Then stop.
+  in Codex. Then stop.
 - Read `joystream://docs/agent-spec` and `joystream://schemas/agent-spec` once (and
   `joystream://docs/sandbox` when step 5 finds the agent runs code). The doc
   explains the fields and the common validator errors; the schema is the exact contract the
