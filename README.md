@@ -32,20 +32,13 @@ A JoyStream account. Sign up at [joystream.ai](https://joystream.ai).
 /plugin install joystream@joystream-ai
 ```
 
-Or from the terminal:
-
-```
-claude plugin marketplace add joystream-ai/joystream-plugin
-claude plugin install joystream@joystream-ai
-```
-
 ### Codex
 
 ```
 codex plugin marketplace add joystream-ai/joystream-plugin
 ```
 
-Then run `codex`, type `/plugins`, open the **JoyStream** tab and install **joystream**. In
+Then type `/plugins` in Codex, open the **JoyStream** tab and install **joystream**. In
 the ChatGPT desktop app, open the **Plugins** tab, find **joystream** and select the plus
 button. Start a new session to use the plugin.
 
@@ -53,7 +46,7 @@ button. Start a new session to use the plugin.
 
 The first time the plugin uses the MCP server, your browser opens JoyStream's sign-in and
 consent page. Sign in and choose **Approve**. Your coding agent then acts with your
-JoyStream account's access, and nothing is stored in a config file.
+JoyStream account's access.
 
 - **Claude Code:** run `/mcp`, select **joystream** and choose **Authenticate**.
 - **Codex:** approve the sign-in when Codex asks during install. If it doesn't, run
@@ -74,35 +67,9 @@ To revoke access, open **Settings → Connected apps** in JoyStream and select *
 ## Use the MCP server without the plugin
 
 Skills come only with the plugin, which supports Claude Code and Codex. Any MCP client can
-connect to the server itself.
-
-**Claude Code**
-
-```
-claude mcp add --transport http joystream https://api.joystream.ai/mcp
-```
-
-Then run `/mcp`, select **joystream** and authenticate.
-
-**Codex:** add this to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.joystream]
-url = "https://api.joystream.ai/mcp"
-```
-
-Then sign in:
-
-```
-codex mcp login joystream
-```
-
-**Claude Desktop and claude.ai:** open **Settings → Connectors → Add custom connector** and
-enter `https://api.joystream.ai/mcp`.
-
-**Other MCP clients:** add `https://api.joystream.ai/mcp` as a remote MCP server. In Grok,
-for example, open [grok.com/connectors](https://grok.com/connectors), choose
-**New Connector → Custom** and enter the URL.
+connect to the server itself, at `https://api.joystream.ai/mcp`. The
+[JoyStream guide](https://docs.joystream.ai/guides/use-joystream-from-claude-code-or-codex)
+has the steps for Claude Code, Codex, Claude Desktop and claude.ai.
 
 ## What the MCP server can do
 

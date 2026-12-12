@@ -22,8 +22,8 @@ To build an agent, try it in a Simulation and run it for real afterwards, use
 # Before you start
 
 - The JoyStream MCP server must be connected (server name `joystream`). If its tools are
-  missing, tell the user to authenticate: `/mcp` in Claude Code, or `codex mcp login joystream`
-  in Codex. Then stop.
+  missing, ask the user to connect and sign in to the JoyStream server in their client.
+  Then stop.
 - Read `joystream://docs/agent-spec` and `joystream://schemas/agent-spec` once (and
   `joystream://docs/sandbox` when step 5 finds the agent runs code). The doc
   explains the fields and the common validator errors; the schema is the exact contract the
@@ -100,13 +100,12 @@ To build an agent, try it in a Simulation and run it for real afterwards, use
      OCR on scans or receipts, image or video processing;
    - it **crunches data** a prompt can't hold or shouldn't do by eye: reconciling
      thousands of rows, a forecast, statistics, joining exports;
-   - it **downloads** something with a program (a sitemap, a dataset, a repo) rather than
+   - it **fetches** something with a program (a sitemap, a dataset, a repo) rather than
      through a connector action;
    - it runs a script the user already has.
 
-   Signs in a skill you chose: its instructions run a command (`python …`, `npx …`,
-   `pandoc`, `soffice`), install packages, write files, or `curl` a URL; or it ships a
-   `scripts/` folder. The build checks for the same signs, and refuses a code step whose
+   Signs in a skill you chose: its instructions run a program, add packages, write files
+   or fetch a URL; or it ships a `scripts/` folder. The build checks for the same signs, and refuses a code step whose
    agent lacks the grant (`capability_required`). Through this MCP server the grant is never
    added for you.
 
@@ -118,12 +117,11 @@ To build an agent, try it in a Simulation and run it for real afterwards, use
      set anything up."
    - **Add `"capabilities": ["code_execution"]`** to the definition.
    - **Read `joystream://docs/sandbox`** and check that every tool the job needs is
-     installed. For one that isn't, the skill's script installs it at the start of each
-     run (`npm install -g`, `pip install`, `sudo apt-get install` all work), and the doc
-     gives the command and how long it takes. Say that the install adds time to every run.
+     already there. For one that isn't, the skill's script adds it at the start of each
+     run; the doc says how and how long it takes. Say that this adds time to every run.
    - **The code lives in a skill.** A model step or `system_prompt` can't run code. If no
-     catalog skill does the code work, say so: the user needs a skill with a `SKILL.md` and
-     a `scripts/` folder in a GitHub repository, added in JoyStream under **Add skill
+     catalog skill does the code work, say so: the user needs a skill, with its instructions
+     and a `scripts/` folder, in a GitHub repository, added in JoyStream under **Add skill
      repository**. Offer to write both for them, then `search_skills` for it once they have
      added it. Write the script to read inputs from `INPUT_<NAME>` variables, run long jobs
      in the background (the doc shows how), and write every file the user should get to
