@@ -28,8 +28,8 @@ a run you start is not finished for the user until they have its report.
 # Before you start
 
 - The JoyStream MCP server must be connected (server name `joystream`). If its tools are
-  missing, tell the user to authenticate: `/mcp` in Claude Code, or `codex mcp login joystream`
-  in Codex. Then stop.
+  missing, ask the user to connect and sign in to the JoyStream server in their client.
+  Then stop.
 - Read `joystream://docs/lifecycle` once. It defines build, Simulation and Run, versions,
   and what each step changes. Follow it over anything you assume.
 - Agents are addressed by id or name. If the user has more than one workspace and the agent
@@ -136,7 +136,7 @@ stopped. Build it from the result of `wait_for_run` (or `get_run`), then
   returned (a Slack or Teams message `webUrl`, a Drive file id). Say "posted to …" with
   the link.
 - **Files**: the run's files are the `artifacts` with `kind: "file"`, listed by name. Skip
-  `stdout` and `stderr` logs unless the user asks. Offer to download the files with
+  `stdout` and `stderr` logs unless the user asks. Offer to get the files with
   `get_artifact`.
 - **Analysis**: your read of the run, in a few lines. Did it do what the user asked? What
   stands out in the results (the key numbers or findings in the output)? What went wrong
@@ -153,9 +153,9 @@ stopped. Build it from the result of `wait_for_run` (or `get_run`), then
   with `joystream-agent-debug`).
 
 A run that ran code can return more than your client shows at once, and you may get a note
-that the result was saved to a file instead. Read the fields above from that file (for
-example with `jq` on `.status`, `.started_at`, `.completed_at`, `.output_data.summary`,
-`.stories[] | {title, status, started_at, completed_at, error}` and the `file` artifacts).
+that the result was saved to a file instead. Read the fields above from that file: the run's
+status, times and summary, each story's title, status, times and error, and the `file`
+artifacts.
 Don't skip the report because the result was large.
 
 # Running an older version

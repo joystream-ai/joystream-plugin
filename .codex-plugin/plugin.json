@@ -1,0 +1,31 @@
+{
+  "name": "joystream",
+  "version": "0.2.6",
+  "description": "Build, ship and debug JoyStream agents through the JoyStream MCP server.",
+  "author": {
+    "name": "JoyStream",
+    "url": "https://joystream.ai"
+  },
+  "homepage": "https://joystream.ai",
+  "repository": "https://github.com/joystream-ai/joystream-plugin",
+  "license": "MIT",
+  "keywords": [
+    "joystream",
+    "agents",
+    "automation",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "JoyStream",
+    "shortDescription": "Build, ship and debug JoyStream agents",
+    "longDescription": "Write JoyStream agent specs, build them, try them in a Simulation, run them for real, and find out why a run failed, through the JoyStream MCP server. A real Run asks for your confirmation first.",
+    "developerName": "JoyStream",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Build a JoyStream agent that summarizes the latest GitHub release and posts it to Slack.",
+      "Why did my last JoyStream run fail?"
+    ]
+  }
+}
